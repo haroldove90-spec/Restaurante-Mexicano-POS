@@ -82,15 +82,17 @@ export const AppShell: React.FC<AppShellProps> = ({
 
   const isDashboardView = activeModule === 'dashboard';
   const showQuickDashboardToggle = activeModule === 'pos';
+  const hideDesktopSidebar = role === 'cajero' && activeModule === 'pos';
 
   return (
     <div className="flex min-h-screen w-full bg-[#F4F6F8] text-[#1D2630]">
       {/* Desktop Sidebar (#1D2630 navy matching Dashboard reference) */}
-      <aside
-        className={`hidden lg:flex lg:flex-col shrink-0 bg-[#1D2630] text-white transition-all duration-200 ${
-          sidebarCollapsed ? 'w-[76px]' : 'w-[248px]'
-        } sticky top-0 h-screen z-30`}
-      >
+      {!hideDesktopSidebar && (
+        <aside
+          className={`hidden lg:flex lg:flex-col shrink-0 bg-[#1D2630] text-white transition-all duration-200 ${
+            sidebarCollapsed ? 'w-[76px]' : 'w-[248px]'
+          } sticky top-0 h-screen z-30`}
+        >
         {/* Brand lockup */}
         <div className="flex h-16 items-center justify-between gap-2 border-b border-white/10 px-4">
           <div className="flex items-center gap-3 overflow-hidden">
@@ -193,11 +195,12 @@ export const AppShell: React.FC<AppShellProps> = ({
             {!sidebarCollapsed && <span>Cambiar rol / Salir</span>}
           </button>
         </div>
-      </aside>
+        </aside>
+      )}
 
-      {/* Mobile Drawer Sidebar */}
+      {/* Drawer Sidebar (Mobile always, Desktop when sidebar is hidden by default) */}
       {sidebarOpen && (
-        <div className="fixed inset-0 z-50 flex lg:hidden">
+        <div className={`fixed inset-0 z-50 flex ${hideDesktopSidebar ? '' : 'lg:hidden'}`}>
           <div
             className="fixed inset-0 bg-black/50 backdrop-blur-xs"
             onClick={() => setSidebarOpen(false)}
@@ -263,17 +266,19 @@ export const AppShell: React.FC<AppShellProps> = ({
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Unified Institutional Header (#1D3A40 teal matching Images 1, 3, 4) */}
         <header className="sticky top-0 z-30 flex h-14 w-full items-center justify-between gap-2 bg-[#1D3A40] px-3 text-white shadow-sm sm:h-16 sm:px-5 pt-safe">
-          {/* Left: Hamburger (mobile) + Logo + Active Role */}
+          {/* Left: Hamburger (mobile or hidden sidebar) + Logo + Active Role */}
           <div className="flex min-w-0 items-center gap-2.5">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-white/90 hover:bg-white/10 lg:hidden cursor-pointer"
+              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-white/90 hover:bg-white/10 cursor-pointer ${
+                hideDesktopSidebar ? '' : 'lg:hidden'
+              }`}
               aria-label="Abrir menú"
             >
               <Menu className="h-5 w-5" />
             </button>
-            <div className="flex items-center gap-2.5 lg:hidden">
+            <div className={`flex items-center gap-2.5 ${hideDesktopSidebar ? '' : 'lg:hidden'}`}>
               <BrandLogo size={32} />
             </div>
             <div className="min-w-0">

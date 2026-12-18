@@ -35,7 +35,12 @@ function loadState(): POSState {
     if (!parsed || !Array.isArray(parsed.menu) || !Array.isArray(parsed.tables)) {
       return INITIAL_POS_STATE;
     }
-    return parsed;
+    return {
+      ...INITIAL_POS_STATE,
+      ...parsed,
+      menu: parsed.menu.length > 0 ? parsed.menu : INITIAL_POS_STATE.menu,
+      tables: parsed.tables.length > 0 ? parsed.tables : INITIAL_POS_STATE.tables,
+    };
   } catch {
     return INITIAL_POS_STATE;
   }
