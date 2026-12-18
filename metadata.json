@@ -1,0 +1,6 @@
+{
+  "name": "Restaurante Mexicano",
+  "description": "Sistema POS integral para restaurante mexicano El Comal con roles de Administrador, Mesero, Cocina y Cajero, control de mesas, comandas, inventario y caja.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

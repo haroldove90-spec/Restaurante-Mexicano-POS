@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#1D3A40"/>
+  <circle cx="256" cy="256" r="196" fill="#2A1A14" stroke="#E59A38" stroke-width="14"/>
+  <circle cx="256" cy="256" r="172" stroke="#E55A3C" stroke-width="6" stroke-dasharray="18 14"/>
+  <!-- Warm Flames -->
+  <path d="M256 112c16 32 48 54 48 92 0 28-21 48-48 48s-48-20-48-48c0-38 32-60 48-92Z" fill="#F2B01E"/>
+  <path d="M256 146c10 20 28 34 28 58 0 18-12 30-28 30s-28-12-28-30c0-24 18-38 28-58Z" fill="#E55A3C"/>
+  <!-- Clay Comal Griddle -->
+  <ellipse cx="256" cy="296" rx="124" ry="30" fill="#D95638"/>
+  <ellipse cx="256" cy="288" rx="114" ry="22" fill="#3B231B"/>
+  <!-- Handles -->
+  <path d="M128 292c-16 0-24-8-24-16s8-16 24-16" stroke="#E59A38" stroke-width="14" stroke-linecap="round"/>
+  <path d="M384 292c16 0 24-8 24-16s-8-16-24-16" stroke="#E59A38" stroke-width="14" stroke-linecap="round"/>
+  <!-- Steam wisps / accent tacos on comal -->
+  <path d="M196 286c0-24 22-42 60-42s60 18 60 42" fill="#F6C95E" stroke="#C98A1A" stroke-width="4"/>
+  <path d="M214 276c14-12 30-16 42-16s28 4 42 16" stroke="#12B76A" stroke-width="7" stroke-linecap="round"/>
+  <!-- Wordmark band -->
+  <rect x="136" y="346" width="240" height="44" rx="22" fill="#E55A3C"/>
+  <text x="256" y="376" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="24" letter-spacing="2" fill="#FFFFFF">EL COMAL</text>
+</svg>
