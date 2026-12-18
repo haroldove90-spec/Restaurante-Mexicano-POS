@@ -267,46 +267,45 @@ export const AppShell: React.FC<AppShellProps> = ({
         {/* Unified Institutional Header (#1D3A40 teal matching Images 1, 3, 4) */}
         <header className="sticky top-0 z-30 flex h-14 w-full items-center justify-between gap-2 bg-[#1D3A40] px-3 text-white shadow-sm sm:h-16 sm:px-5 pt-safe">
           {/* Left: Hamburger (mobile or hidden sidebar) + Logo + Active Role */}
-          <div className="flex min-w-0 items-center gap-2.5">
+          <div className="flex min-w-0 flex-1 items-center gap-2 overflow-hidden">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-white/90 hover:bg-white/10 cursor-pointer ${
+              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/90 hover:bg-white/10 cursor-pointer ${
                 hideDesktopSidebar ? '' : 'lg:hidden'
               }`}
               aria-label="Abrir menú"
             >
               <Menu className="h-5 w-5" />
             </button>
-            <div className={`flex items-center gap-2.5 ${hideDesktopSidebar ? '' : 'lg:hidden'}`}>
-              <BrandLogo size={32} />
+            <div className={`flex shrink-0 items-center ${hideDesktopSidebar ? '' : 'lg:hidden'}`}>
+              <BrandLogo size={30} />
             </div>
-            <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <span className="font-display text-sm font-bold tracking-tight text-white whitespace-nowrap sm:text-base lg:hidden">
-                  EL COMAL
-                </span>
-                <span className="hidden font-display text-base font-bold text-white whitespace-nowrap lg:inline">
-                  {ALL_NAV_ITEMS[activeModule].label}
-                </span>
+            <div className="min-w-0 flex-1 overflow-hidden">
+              <div className="truncate font-display text-sm font-bold tracking-tight text-white sm:text-base lg:hidden">
+                EL COMAL
               </div>
-              <div className="truncate text-[11px] text-teal-100/80">
+              <div className="hidden truncate font-display text-base font-bold text-white lg:block">
+                {ALL_NAV_ITEMS[activeModule].label}
+              </div>
+              <div className="hidden truncate text-[11px] text-teal-100/80 sm:block">
                 {meta.shortLabel} · {meta.defaultUser} · Turno {state.shift.shiftName}
               </div>
             </div>
           </div>
 
           {/* Right: Quick Dashboard/POS switch + Notifications + Install PWA + Logout */}
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             {showQuickDashboardToggle && (
               <button
                 type="button"
                 onClick={() => onSelectModule('dashboard')}
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-white/12 px-2.5 text-xs font-semibold text-white hover:bg-white/20 transition whitespace-nowrap shrink-0 cursor-pointer sm:px-3"
+                title="Mi Dashboard"
+                aria-label="Mi Dashboard"
+                className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-white/12 px-2 text-xs font-semibold text-white hover:bg-white/20 transition whitespace-nowrap shrink-0 cursor-pointer sm:px-3"
               >
                 <LayoutDashboard className="h-4 w-4 shrink-0" />
                 <span className="hidden sm:inline">Mi Dashboard</span>
-                <span className="sm:hidden">Panel</span>
               </button>
             )}
             {isDashboardView && role !== 'cocina' && (
@@ -383,7 +382,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               )}
             </div>
 
-            <PWAInstallButton variant="header" className="hidden sm:inline-flex" />
+            <PWAInstallButton variant="header" hideOnMobile />
 
             <button
               type="button"

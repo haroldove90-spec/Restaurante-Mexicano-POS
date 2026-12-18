@@ -234,11 +234,11 @@ export const POSModule: React.FC<POSModuleProps> = ({
 
       {/* CENTER: Search Toolbar + Mobile Category Pills + Product Cards Grid */}
       <section className="flex min-w-0 flex-1 flex-col overflow-hidden bg-[#F4F6F8]">
-        {/* Top Context & Search Bar */}
-        <div className="shrink-0 space-y-2.5 border-b border-slate-200 bg-white px-3 py-2.5 sm:px-4 sm:py-3">
-          <div className="flex flex-wrap items-center gap-2">
-            {/* Order Type Switch */}
-            <div className="flex items-center gap-1 rounded-xl bg-slate-100 p-1">
+        {/* Top Context & Search Bar — Ultra compact on mobile to showcase products */}
+        <div className="shrink-0 space-y-2 border-b border-slate-200 bg-white px-2.5 py-2 sm:space-y-2.5 sm:px-4 sm:py-3">
+          <div className="flex items-center gap-1.5 sm:flex-wrap sm:gap-2">
+            {/* Desktop/Tablet Order Type Switch */}
+            <div className="hidden sm:flex items-center gap-1 rounded-xl bg-slate-100 p-1">
               <button
                 type="button"
                 onClick={() => {
@@ -268,6 +268,29 @@ export const POSModule: React.FC<POSModuleProps> = ({
               </button>
             </div>
 
+            {/* Unified Table / Takeaway Selector on mobile; Table selector on sm+ */}
+            <select
+              value={orderType === 'llevar' ? '__llevar__' : tableId || ''}
+              onChange={(e) => {
+                if (e.target.value === '__llevar__') {
+                  setOrderType('llevar');
+                } else {
+                  setOrderType('mesa');
+                  setTableId(e.target.value);
+                  onTableChange(e.target.value);
+                }
+              }}
+              aria-label="Seleccionar mesa o para llevar"
+              className="h-9 max-w-[132px] shrink-0 rounded-xl border border-slate-200 bg-[#F8FAFC] px-2 text-xs font-bold text-[#1D3A40] outline-none focus:border-[#1D3A40] sm:hidden"
+            >
+              <option value="__llevar__">Para Llevar</option>
+              {state.tables.map((t) => (
+                <option key={t.id} value={t.id}>
+                  Mesa {t.number} ({t.status === 'libre' ? 'Libre' : t.status === 'ocupada' ? 'Ocup.' : t.status === 'por_cobrar' ? 'Cobrar' : t.status === 'lista' ? 'Lista' : 'Limp.'})
+                </option>
+              ))}
+            </select>
+
             {orderType === 'mesa' ? (
               <select
                 value={tableId || ''}
@@ -276,7 +299,7 @@ export const POSModule: React.FC<POSModuleProps> = ({
                   onTableChange(e.target.value);
                 }}
                 aria-label="Seleccionar mesa"
-                className="h-9 rounded-xl border border-slate-200 bg-[#F8FAFC] px-2.5 text-xs font-bold text-[#1D3A40] outline-none focus:border-[#1D3A40]"
+                className="hidden sm:block h-9 rounded-xl border border-slate-200 bg-[#F8FAFC] px-2.5 text-xs font-bold text-[#1D3A40] outline-none focus:border-[#1D3A40]"
               >
                 {state.tables.map((t) => (
                   <option key={t.id} value={t.id}>
@@ -290,23 +313,23 @@ export const POSModule: React.FC<POSModuleProps> = ({
                 placeholder="Nombre cliente (opcional)"
                 value={customerName}
                 onChange={(e) => setCustomerName(e.target.value)}
-                className="h-9 w-40 rounded-xl border border-slate-200 bg-[#F8FAFC] px-2.5 text-xs font-medium outline-none focus:border-[#1D3A40]"
+                className="hidden sm:block h-9 w-40 rounded-xl border border-slate-200 bg-[#F8FAFC] px-2.5 text-xs font-medium outline-none focus:border-[#1D3A40]"
               />
             )}
 
             {/* Search */}
-            <div className="relative flex-1 min-w-[160px]">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <div className="relative min-w-0 flex-1">
+              <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400 sm:left-3 sm:h-4 sm:w-4" />
               <input
                 type="search"
-                placeholder="Buscar platillo o bebida..."
+                placeholder="Buscar platillo..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="h-9 w-full rounded-xl border border-slate-200 bg-[#F4F6F8] pl-9 pr-3 text-sm outline-none focus:border-[#1D3A40] focus:bg-white transition"
+                className="h-9 w-full rounded-xl border border-slate-200 bg-[#F4F6F8] pl-8 pr-2.5 text-xs outline-none focus:border-[#1D3A40] focus:bg-white transition sm:pl-9 sm:text-sm"
               />
             </div>
 
-            {/* Prominent Dashboard Button right inside POS toolbar */}
+            {/* Prominent Dashboard Button right inside POS toolbar (Desktop/Tablet) */}
             <button
               type="button"
               onClick={() => onSelectModule('dashboard')}
@@ -315,27 +338,14 @@ export const POSModule: React.FC<POSModuleProps> = ({
               <LayoutDashboard className="h-3.5 w-3.5" />
               <span>Dashboard</span>
             </button>
-
-            {/* Mobile calculator toggle */}
-            <button
-              type="button"
-              onClick={() => {
-                setMobileSheetTab('calculadora');
-                setMobileSheetOpen(true);
-              }}
-              className="inline-flex h-9 items-center justify-center gap-1 rounded-xl bg-[#1D3A40] px-2.5 text-xs font-bold text-white lg:hidden cursor-pointer"
-              aria-label="Abrir calculadora"
-            >
-              <Calculator className="h-4 w-4" />
-            </button>
           </div>
 
-          {/* Mobile/Tablet Category Strip matching Image 4 */}
-          <div className="flex gap-2 overflow-x-auto pb-0.5 no-scrollbar lg:hidden">
+          {/* Mobile/Tablet Category Strip — compact pills */}
+          <div className="flex gap-1.5 overflow-x-auto no-scrollbar lg:hidden">
             <button
               type="button"
               onClick={() => setSelectedCategory('all')}
-              className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold transition cursor-pointer ${
+              className={`shrink-0 rounded-full px-3 py-1 text-[11px] font-bold transition cursor-pointer ${
                 selectedCategory === 'all'
                   ? 'bg-[#1D3A40] text-white'
                   : 'bg-slate-200 text-slate-700'
@@ -348,7 +358,7 @@ export const POSModule: React.FC<POSModuleProps> = ({
                 key={cat.id}
                 type="button"
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold text-white transition cursor-pointer ${
+                className={`shrink-0 rounded-full px-3 py-1 text-[11px] font-bold text-white transition cursor-pointer ${
                   selectedCategory === cat.id ? 'ring-2 ring-[#1D3A40] ring-offset-1' : 'opacity-90'
                 }`}
                 style={{ backgroundColor: cat.color }}
@@ -360,7 +370,7 @@ export const POSModule: React.FC<POSModuleProps> = ({
         </div>
 
         {/* Product Grid */}
-        <div className="flex-1 overflow-y-auto p-3 pb-36 sm:p-4 lg:pb-6">
+        <div className="flex-1 overflow-y-auto p-2.5 pb-20 sm:p-4 lg:pb-6">
           {filteredProducts.length === 0 ? (
             <div className="flex h-60 flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-center">
               <Search className="mb-2 h-8 w-8 text-slate-300" />
@@ -379,7 +389,7 @@ export const POSModule: React.FC<POSModuleProps> = ({
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 sm:gap-3.5">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 sm:gap-3.5">
               {filteredProducts.map((item) => {
                 const qtyInCart = draftItems
                   .filter((d) => d.menuItemId === item.id)
@@ -388,30 +398,30 @@ export const POSModule: React.FC<POSModuleProps> = ({
                   <div
                     key={item.id}
                     onClick={() => addProduct(item)}
-                    className="group relative flex overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs transition-all duration-150 hover:border-[#1D3A40]/30 hover:shadow-md active:scale-[0.98] cursor-pointer sm:flex-col"
+                    className="group relative flex overflow-hidden rounded-xl border border-slate-200/90 bg-white shadow-xs transition-all duration-150 hover:border-[#1D3A40]/30 hover:shadow-md active:scale-[0.98] cursor-pointer sm:flex-col sm:rounded-2xl"
                   >
                     {/* Image / Illustration */}
                     <ProductMedia
                       item={item}
-                      className="h-24 w-28 shrink-0 sm:h-32 sm:w-full"
+                      className="h-[78px] w-[96px] shrink-0 sm:h-32 sm:w-full"
                     />
                     {qtyInCart > 0 && (
-                      <div className="absolute left-2 top-2 flex h-6 min-w-[24px] items-center justify-center rounded-full bg-[#E55A3C] px-1.5 text-xs font-bold text-white shadow-sm tabular-nums">
+                      <div className="absolute left-1.5 top-1.5 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#E55A3C] px-1.5 text-[11px] font-bold text-white shadow-sm tabular-nums sm:left-2 sm:top-2 sm:h-6 sm:min-w-[24px] sm:text-xs">
                         {qtyInCart}
                       </div>
                     )}
                     {/* Details */}
-                    <div className="flex flex-1 flex-col justify-between p-2.5 sm:p-3">
+                    <div className="flex flex-1 flex-col justify-between p-2 sm:p-3">
                       <div>
-                        <h3 className="font-display text-sm font-bold leading-snug text-[#1D2630] line-clamp-2">
+                        <h3 className="font-display text-[13px] font-bold leading-snug text-[#1D2630] line-clamp-2 sm:text-sm">
                           {item.name}
                         </h3>
                       </div>
-                      <div className="mt-2 flex items-center justify-between gap-2">
+                      <div className="mt-1.5 flex items-center justify-between gap-2 sm:mt-2">
                         <span className="font-mono text-sm font-bold text-[#1D3A40] tabular-nums">
                           {formatMXN(item.price)}
                         </span>
-                        <span className="inline-flex h-7 items-center gap-1 rounded-lg bg-[#F1F5F9] px-2 text-xs font-bold text-[#1D3A40] group-hover:bg-[#E55A3C] group-hover:text-white transition">
+                        <span className="inline-flex h-6.5 items-center gap-1 rounded-lg bg-[#F1F5F9] px-2 text-[11px] font-bold text-[#1D3A40] group-hover:bg-[#E55A3C] group-hover:text-white transition sm:h-7 sm:text-xs">
                           <Plus className="h-3.5 w-3.5" />
                           <span className="sm:hidden">Añadir</span>
                         </span>
@@ -593,55 +603,74 @@ export const POSModule: React.FC<POSModuleProps> = ({
             mobileSheetOpen ? 'max-h-[72vh] flex flex-col' : ''
           }`}
         >
-          {/* Sheet Header Handle */}
-          <button
-            type="button"
-            onClick={() => setMobileSheetOpen((o) => !o)}
-            className="flex w-full items-center justify-between px-4 py-2.5 text-left cursor-pointer"
-          >
-            <div className="min-w-0">
+          {/* Compact single-row bar when collapsed */}
+          {!mobileSheetOpen ? (
+            <div className="flex items-center justify-between gap-2 px-3 py-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileSheetTab('orden');
+                  setMobileSheetOpen(true);
+                }}
+                className="flex min-w-0 flex-1 items-center gap-1.5 text-left cursor-pointer"
+              >
+                <ChevronUp className="h-4 w-4 shrink-0 text-slate-400" />
+                <div className="min-w-0">
+                  <div className="truncate font-display text-xs font-bold text-[#1D2630]">
+                    Comanda ({totalCount}) ·{' '}
+                    {orderType === 'mesa' && selectedTable
+                      ? `Mesa ${selectedTable.number}`
+                      : 'Llevar'}
+                  </div>
+                  <div className="font-mono text-xs font-extrabold text-[#1D3A40] tabular-nums">
+                    {formatMXN(total)}
+                  </div>
+                </div>
+              </button>
+
+              <div className="flex shrink-0 items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileSheetTab('calculadora');
+                    setMobileSheetOpen(true);
+                  }}
+                  title="Calculadora"
+                  aria-label="Abrir calculadora"
+                  className="inline-flex h-8 items-center justify-center gap-1 rounded-lg border border-slate-200 bg-[#F8FAFC] px-2.5 text-[11px] font-bold text-[#1D3A40] hover:bg-slate-100 active:scale-[0.97] transition cursor-pointer"
+                >
+                  <Calculator className="h-3.5 w-3.5" />
+                  <span>Calc</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleSaveOrSend(true)}
+                  className="inline-flex h-8 items-center justify-center gap-1 rounded-lg bg-[#E55A3C] px-3 text-[11px] font-bold text-white hover:bg-[#CF492D] active:scale-[0.97] transition cursor-pointer whitespace-nowrap"
+                >
+                  <Flame className="h-3.5 w-3.5" />
+                  <span>Enviar</span>
+                </button>
+              </div>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setMobileSheetOpen(false)}
+              className="flex w-full items-center justify-between px-4 py-2 text-left cursor-pointer"
+            >
               <div className="font-display text-sm font-bold text-[#1D2630] truncate">
                 Mi Comanda ({totalCount}) ·{' '}
                 {orderType === 'mesa' && selectedTable
                   ? `Mesa ${selectedTable.number}`
                   : 'Para Llevar'}
               </div>
-            </div>
-            <div className="flex items-center gap-2 shrink-0">
-              <span className="font-mono text-sm font-extrabold text-[#1D3A40] tabular-nums">
-                {formatMXN(total)}
-              </span>
-              {mobileSheetOpen ? (
+              <div className="flex items-center gap-2 shrink-0">
+                <span className="font-mono text-sm font-extrabold text-[#1D3A40] tabular-nums">
+                  {formatMXN(total)}
+                </span>
                 <ChevronDown className="h-5 w-5 text-slate-500" />
-              ) : (
-                <ChevronUp className="h-5 w-5 text-slate-500" />
-              )}
-            </div>
-          </button>
-
-          {/* Compact Action Row when collapsed */}
-          {!mobileSheetOpen && (
-            <div className="grid grid-cols-2 gap-2 px-3 pb-3">
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileSheetTab('calculadora');
-                  setMobileSheetOpen(true);
-                }}
-                className="flex h-10 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white text-xs font-bold text-[#1D3A40] cursor-pointer"
-              >
-                <Calculator className="h-4 w-4" />
-                <span>Calculadora</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => handleSaveOrSend(true)}
-                className="flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[#E55A3C] text-xs font-bold text-white cursor-pointer"
-              >
-                <Flame className="h-4 w-4" />
-                <span>Enviar Cocina</span>
-              </button>
-            </div>
+              </div>
+            </button>
           )}
 
           {/* Expanded Mobile Sheet Content */}

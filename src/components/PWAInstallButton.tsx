@@ -5,11 +5,13 @@ import { usePWAInstall } from '../hooks/usePWAInstall';
 interface PWAInstallButtonProps {
   variant?: 'header' | 'sidebar' | 'subtle';
   className?: string;
+  hideOnMobile?: boolean;
 }
 
 export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
   variant = 'header',
   className = '',
+  hideOnMobile = false,
 }) => {
   const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
   const [showGuide, setShowGuide] = useState(false);
@@ -26,12 +28,13 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
     }
   };
 
+  const displayClass = hideOnMobile ? 'hidden sm:inline-flex' : 'inline-flex';
   const buttonStyles =
     variant === 'header'
-      ? 'inline-flex items-center gap-1.5 rounded-lg bg-[#E55A3C] px-3 py-2 text-xs font-semibold text-white hover:bg-[#CF492D] active:scale-[0.98] transition whitespace-nowrap shrink-0 cursor-pointer'
+      ? `${displayClass} items-center gap-1.5 rounded-lg bg-[#E55A3C] px-3 py-2 text-xs font-semibold text-white hover:bg-[#CF492D] active:scale-[0.98] transition whitespace-nowrap shrink-0 cursor-pointer`
       : variant === 'sidebar'
         ? 'flex w-full items-center gap-2.5 rounded-lg bg-white/10 px-3 py-2.5 text-sm font-medium text-white hover:bg-white/15 transition whitespace-nowrap cursor-pointer'
-        : 'inline-flex items-center gap-1.5 rounded-lg border border-[#1D3A40]/20 bg-white px-3 py-1.5 text-xs font-semibold text-[#1D3A40] hover:bg-[#F4F6F8] transition whitespace-nowrap shrink-0 cursor-pointer';
+        : `${displayClass} items-center gap-1.5 rounded-lg border border-[#1D3A40]/20 bg-white px-3 py-1.5 text-xs font-semibold text-[#1D3A40] hover:bg-[#F4F6F8] transition whitespace-nowrap shrink-0 cursor-pointer`;
 
   return (
     <>
